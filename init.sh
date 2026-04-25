@@ -70,7 +70,7 @@ for f in "${FILES[@]}"; do
     sedi "s/myapp_pg_data/${DB_NAME}_pg_data/g" "$f"
     sedi "s|myapp:myapp@|${DB_USER}:${DB_USER}@|g" "$f"
     sedi "s/myapp:myapp/${DB_USER}:${DB_USER}/g" "$f"
-    sedi "s|admin@myapp\.local|admin@${PROJECT_SLUG}.local|g" "$f"
+    sedi "s|admin@myapp\.dev|admin@${PROJECT_SLUG}.dev|g" "$f"
     sedi "s/POSTGRES_USER: myapp/POSTGRES_USER: ${DB_USER}/g" "$f"
     sedi "s/POSTGRES_PASSWORD: myapp/POSTGRES_PASSWORD: ${DB_USER}/g" "$f"
     sedi "s/POSTGRES_DB: myapp/POSTGRES_DB: ${DB_NAME}/g" "$f"

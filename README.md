@@ -44,7 +44,7 @@ make dev-api   # FastAPI na porta 8000
 make dev-web   # Next.js na porta 3000
 ```
 
-**Admin padrao (dev):** `admin@myapp.local` / `admin-dev-12chars`
+**Admin padrao (dev):** `admin@myapp.dev` / `admin-dev-12chars`
 
 ## Docs
 

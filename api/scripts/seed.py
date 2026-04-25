@@ -13,7 +13,7 @@ from app.core.config import settings
 from app.core.security import hash_password
 from app.models.usuario import Usuario, UsuarioRole
 
-ADMIN_EMAIL = "admin@myapp.local"
+ADMIN_EMAIL = "admin@myapp.dev"
 ADMIN_PASSWORD = "admin-dev-12chars"
 
 
