@@ -50,16 +50,16 @@ Todo novo crud segue este molde — referência canônica em [Sub-projeto 2](../
 
 - `web/src/lib/schemas/<dominio>.ts` — zod schemas espelhando Pydantic. `refine` para validações cross-field (ex: confirmação de senha).
 - `web/src/lib/api/<dominio>.ts` — wrappers tipados sobre `apiFetch`. Constante `<X>S_TAG` para revalidação. Wrappers retornam tipos do schema, não `unknown`.
-- `web/src/app/(backoffice)/backoffice/<dominio>/`:
+- `web/src/app/(authenticated)/<dominio>/`:
   - `page.tsx` — Server Component, valida `auth()` + role; chama API wrapper; renderiza tabela cliente
   - `actions.ts` — `"use server"`. Helper `requireAdminToken()` no topo. Cada action valida zod + chama wrapper + `revalidateTag(<X>S_TAG)`. Captura `ApiError` e traduz status para mensagem amigável (não vaza detail interno).
   - `novo/page.tsx` — client component com form de criar
   - `[id]/page.tsx` — Server Component (busca + auth) + client wrapper para form de editar; `notFound()` em 404
-- `web/src/components/backoffice/<dominio>/`:
+- `web/src/components/<dominio>/`:
   - `<X>-form.tsx` — discriminated union `modo: "criar" | "editar"`. CreateForm tem todos campos required; EditForm tem todos optional (handle `field.value ?? ""` para evitar uncontrolled-to-controlled).
   - `<X>s-table.tsx` — client component, busca client-side, AlertDialog para delete (esconder ação para self quando aplicável).
   - `editar-<x>-client.tsx` — wrapper cliente do form de edição (precisa de `useRouter` para `router.refresh()` pós-update).
-- **Auth flow nas rotas**: Server Component faz `await auth()` → `redirect("/login")` se sem sessão; redireciona para `/backoffice` se role insuficiente.
+- **Auth flow nas rotas**: Server Component faz `await auth()` → `redirect("/login")` se sem sessão; redireciona para `/` se role insuficiente.
 
 ### Caveats do template (descobertos no Sub-projeto 2)
 
@@ -101,7 +101,7 @@ Todo novo crud segue este molde — referência canônica em [Sub-projeto 2](../
 - **Middleware protege rotas** via `matcher`:
   ```ts
   export { auth as middleware } from "@/lib/auth";
-  export const config = { matcher: ["/backoffice/:path*"] };
+  export const config = { matcher: ["/usuarios/:path*", "/configuracoes/:path*"] };
   ```
 - **Session token enviado ao backend** como Bearer via `api-client`.
 - **Nunca dados sensíveis no JWT** (legível pelo cliente). Apenas `user_id`, `email`, `role`.

@@ -75,7 +75,7 @@ cd web && pnpm dlx shadcn@latest add <nome>
 - **Server Components default.** `"use client"` só com motivo (estado, eventos) — comente o porquê.
 - **Mutations via Server Actions** ou route handler — ambos chamam o backend FastAPI; nunca query direto ao DB.
 - **Loading/error** via `loading.tsx`/`error.tsx`, não estado manual.
-- **Components shadcn em `web/src/components/ui/`** (kebab-case via CLI). Compostos em `components/backoffice/` ou `components/portal/`.
+- **Components shadcn em `web/src/components/ui/`** (kebab-case via CLI). Compostos em `components/<dominio>/`.
 
 **Request lifecycle típico:**
 1. Server Component chama `api-client.ts`
