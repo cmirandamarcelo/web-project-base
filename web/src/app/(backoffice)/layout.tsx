@@ -19,7 +19,7 @@ export default async function BackofficeLayout({
       <header className="flex items-center justify-between border-b border-border px-6 py-3">
         <div className="flex items-center gap-6">
           <Link href="/backoffice" className="font-semibold">
-            Kern CRM
+            My App
           </Link>
           <nav className="flex items-center gap-4 text-sm">
             <Link href="/backoffice" className="hover:underline">

@@ -6,8 +6,8 @@ import { Toaster } from "@/components/ui/sonner";
 const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
 
 export const metadata: Metadata = {
-  title: "Kern CRM",
-  description: "Gestão operacional Kern Produções",
+  title: "My App",
+  description: "My App — sistema web",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
