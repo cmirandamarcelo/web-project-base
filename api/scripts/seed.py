@@ -13,8 +13,8 @@ from app.core.config import settings
 from app.core.security import hash_password
 from app.models.usuario import Usuario, UsuarioRole
 
-ADMIN_EMAIL = "admin@kern.com.br"
-ADMIN_PASSWORD = "kern-admin-2026"
+ADMIN_EMAIL = "admin@myapp.local"
+ADMIN_PASSWORD = "admin-dev-12chars"
 
 
 async def run() -> int:
@@ -27,7 +27,7 @@ async def run() -> int:
             await engine.dispose()
             return 0
         admin = Usuario(
-            nome="Admin Kern",
+            nome="Admin",
             email=ADMIN_EMAIL,
             senha_hash=hash_password(ADMIN_PASSWORD),
             role=UsuarioRole.admin,

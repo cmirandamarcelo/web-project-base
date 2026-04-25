@@ -1,7 +1,7 @@
 [project]
-name = "kern-crm-api"
+name = "myapp-api"
 version = "0.1.0"
-description = "Kern CRM backend"
+description = "My App backend"
 requires-python = ">=3.12"
 dependencies = [
     "fastapi>=0.115",

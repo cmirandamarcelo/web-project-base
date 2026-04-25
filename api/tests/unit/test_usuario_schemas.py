@@ -13,12 +13,12 @@ from app.schemas.usuario import (
 # UsuarioCreate
 def test_usuario_create_normaliza_email() -> None:
     u = UsuarioCreate(
-        nome="Admin Kern",
-        email="  ADMIN@KERN.COM.BR  ",
+        nome="Test Admin",
+        email="  ADMIN@EXAMPLE.COM  ",
         senha="senha-de-teste-12",
         role=UsuarioRole.admin,
     )
-    assert u.email == "admin@kern.com.br"
+    assert u.email == "admin@example.com"
 
 
 def test_usuario_create_rejeita_senha_curta() -> None:
