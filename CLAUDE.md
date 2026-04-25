@@ -156,6 +156,7 @@ Carregue estes arquivos quando o contexto pedir — eles existem para manter est
 | `docs/deployment.md` | Configurando env vars, deploy, lista completa de variáveis de ambiente |
 | `docs/architecture/specs/design.md` | Design de qualquer modulo de dominio — modelo de dados e rotas |
 | `docs/PRD.md` | Dúvidas sobre escopo, requisitos, fluxo de negócio |
+| `docs/dev-workflow.md` | Iniciando feature nova, planejando sub-projeto, escolhendo skills para cada fase |
 | `docs/architecture/plans/` | Planos de implementação por sub-projeto |
 
 **Quando você (Claude) está prestes a tomar uma decisão que envolve um desses temas e não tem o arquivo no contexto: leia o arquivo antes de responder.** Não invente padrões que já estão documentados.
