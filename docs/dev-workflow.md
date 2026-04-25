@@ -4,6 +4,37 @@ Fluxo de desenvolvimento assistido por AI validado em producao. Carregue este ar
 
 ---
 
+## Instalacao de skills
+
+As skills usadas neste workflow vem de 3 fontes:
+
+### Incluidas no template (`.claude/skills/`)
+Ja estao no repositorio e funcionam sem instalacao:
+- `security-audit` — auditoria OWASP para web apps
+- `python-performance` — profiling e otimizacao Python
+- `code-reviewer` — revisao rigorosa de codigo
+- `react-refactoring` — refactoring e otimizacao React
+
+### Superpowers plugin (requer instalacao)
+Instalar via Claude Code: `/install-plugin superpowers`
+- `brainstorming` — explorar requisitos e design antes de implementar
+- `writing-plans` — gerar planos de implementacao detalhados
+- `subagent-driven-development` — executar planos com subagents
+- `test-driven-development` — TDD por task
+- `requesting-code-review` — code review entre tasks
+- `verification-before-completion` — verificar antes de declarar pronto
+- `systematic-debugging` — debugging estruturado
+
+### Skills da comunidade (instalar individualmente)
+Instalar via Claude Code: `/install-skill <nome>`
+- `vercel-react-best-practices` — guidelines React/Next.js da Vercel
+- `next-best-practices` — convencoes Next.js (RSC, metadata, data patterns)
+- `next-cache-components` — PPR, use cache, cacheLife/cacheTag
+- `playwright-e2e-testing` — testes E2E com Playwright
+- `supabase-postgres-best-practices` — otimizacao Postgres
+
+---
+
 ## Fluxo por feature
 
 ```
