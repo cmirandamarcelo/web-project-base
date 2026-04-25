@@ -14,8 +14,8 @@ db-down:
 db-reset:
 	docker compose down -v
 	docker compose up -d db
-	@until docker compose exec -T db pg_isready -U kern -d kern_crm > /dev/null 2>&1; do sleep 1; done
-	docker compose exec -T db psql -U kern -d kern_crm -c "CREATE EXTENSION IF NOT EXISTS citext;"
+	@until docker compose exec -T db pg_isready -U myapp -d myapp > /dev/null 2>&1; do sleep 1; done
+	docker compose exec -T db psql -U myapp -d myapp -c "CREATE EXTENSION IF NOT EXISTS citext;"
 	cd api && uv run alembic upgrade head
 	cd api && uv run python -m scripts.seed
 

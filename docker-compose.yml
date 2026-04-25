@@ -2,18 +2,18 @@ services:
   db:
     image: postgres:16-alpine
     environment:
-      POSTGRES_USER: kern
-      POSTGRES_PASSWORD: kern
-      POSTGRES_DB: kern_crm
+      POSTGRES_USER: myapp
+      POSTGRES_PASSWORD: myapp
+      POSTGRES_DB: myapp
     ports:
       - "5433:5432"
     volumes:
-      - kern_pg_data:/var/lib/postgresql/data
+      - myapp_pg_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U kern -d kern_crm"]
+      test: ["CMD-SHELL", "pg_isready -U myapp -d myapp"]
       interval: 5s
       timeout: 3s
       retries: 10
 
 volumes:
-  kern_pg_data:
+  myapp_pg_data:
