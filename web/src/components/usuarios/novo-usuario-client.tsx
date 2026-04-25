@@ -4,8 +4,8 @@
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 
-import { criarUsuarioAction } from "@/app/(backoffice)/backoffice/usuarios/actions";
-import { UsuarioForm } from "@/components/backoffice/usuarios/usuario-form";
+import { criarUsuarioAction } from "@/app/(authenticated)/usuarios/actions";
+import { UsuarioForm } from "@/components/usuarios/usuario-form";
 import type { UsuarioCreate } from "@/lib/schemas/usuario";
 
 export function NovoUsuarioClient() {
@@ -15,7 +15,7 @@ export function NovoUsuarioClient() {
     const result = await criarUsuarioAction(data);
     if (result.erro) return { erro: result.erro };
     toast.success("Usuário criado");
-    router.push("/backoffice/usuarios");
+    router.push("/usuarios");
     return {};
   }
 
@@ -23,7 +23,7 @@ export function NovoUsuarioClient() {
     <UsuarioForm
       modo="criar"
       onSubmit={handleSubmit}
-      onCancel={() => router.push("/backoffice/usuarios")}
+      onCancel={() => router.push("/usuarios")}
     />
   );
 }

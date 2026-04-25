@@ -29,7 +29,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { cn } from "@/lib/utils";
-import { desativarUsuarioAction } from "@/app/(backoffice)/backoffice/usuarios/actions";
+import { desativarUsuarioAction } from "@/app/(authenticated)/usuarios/actions";
 import type { UsuarioOut } from "@/lib/schemas/usuario";
 
 type Props = {
@@ -85,7 +85,7 @@ export function UsuariosTable({ usuarios, meId }: Props) {
               <TableCell className="text-right">
                 <div className="flex justify-end gap-2">
                   <Link
-                    href={`/backoffice/usuarios/${u.id}` as Route}
+                    href={`/usuarios/${u.id}` as Route}
                     className={cn(buttonVariants({ variant: "ghost", size: "sm" }))}
                   >
                     Editar

@@ -1,12 +1,12 @@
 import { redirect } from "next/navigation";
 
-import { NovoUsuarioClient } from "@/components/backoffice/usuarios/novo-usuario-client";
+import { NovoUsuarioClient } from "@/components/usuarios/novo-usuario-client";
 import { auth } from "@/lib/auth";
 
 export default async function NovoUsuarioPage() {
   const session = await auth();
   if (!session) redirect("/login");
-  if (session.user.role !== "admin") redirect("/backoffice");
+  if (session.user.role !== "admin") redirect("/");
 
   return (
     <section className="max-w-xl space-y-6">

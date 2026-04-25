@@ -4,8 +4,8 @@
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 
-import { UsuarioForm } from "@/components/backoffice/usuarios/usuario-form";
-import { atualizarUsuarioAction } from "@/app/(backoffice)/backoffice/usuarios/actions";
+import { UsuarioForm } from "@/components/usuarios/usuario-form";
+import { atualizarUsuarioAction } from "@/app/(authenticated)/usuarios/actions";
 import type { UsuarioOut, UsuarioUpdate } from "@/lib/schemas/usuario";
 
 export function EditarUsuarioClient({
@@ -36,7 +36,7 @@ export function EditarUsuarioClient({
         modo="editar"
         initial={usuario}
         onSubmit={handleSubmit}
-        onCancel={() => router.push("/backoffice/usuarios")}
+        onCancel={() => router.push("/usuarios")}
       />
     </>
   );

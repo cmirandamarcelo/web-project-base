@@ -16,26 +16,26 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { redefinirSenhaAction } from "@/app/(backoffice)/backoffice/usuarios/actions";
-import { redefinirSenhaSchema, type RedefinirSenha } from "@/lib/schemas/usuario";
+import { mudarPropriaSenhaAction } from "@/app/(authenticated)/configuracoes/senha/actions";
+import { mudarSenhaSchema, type MudarSenha } from "@/lib/schemas/usuario";
 
-export function RedefinirSenhaForm({ usuarioId, usuarioNome }: { usuarioId: string; usuarioNome: string }) {
+export function MudarSenhaForm() {
   const router = useRouter();
   const [erroGeral, setErroGeral] = useState<string | null>(null);
-  const form = useForm<RedefinirSenha>({
-    resolver: zodResolver(redefinirSenhaSchema),
-    defaultValues: { senha_nova: "", senha_nova_confirmacao: "" },
+  const form = useForm<MudarSenha>({
+    resolver: zodResolver(mudarSenhaSchema),
+    defaultValues: { senha_atual: "", senha_nova: "", senha_nova_confirmacao: "" },
   });
 
-  async function onSubmit(data: RedefinirSenha) {
+  async function onSubmit(data: MudarSenha) {
     setErroGeral(null);
-    const result = await redefinirSenhaAction(usuarioId, data.senha_nova);
+    const result = await mudarPropriaSenhaAction(data.senha_atual, data.senha_nova);
     if (result.erro) {
       setErroGeral(result.erro);
       return;
     }
-    toast.success(`Senha redefinida para ${usuarioNome}`);
-    router.push(`/backoffice/usuarios/${usuarioId}`);
+    toast.success("Senha alterada");
+    router.push("/");
   }
 
   return (
@@ -43,11 +43,22 @@ export function RedefinirSenhaForm({ usuarioId, usuarioNome }: { usuarioId: stri
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
         <FormField
           control={form.control}
+          name="senha_atual"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Senha atual</FormLabel>
+              <FormControl><Input type="password" autoComplete="current-password" {...field} /></FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+        <FormField
+          control={form.control}
           name="senha_nova"
           render={({ field }) => (
             <FormItem>
               <FormLabel>Nova senha (mínimo 12 caracteres)</FormLabel>
-              <FormControl><Input type="password" {...field} /></FormControl>
+              <FormControl><Input type="password" autoComplete="new-password" {...field} /></FormControl>
               <FormMessage />
             </FormItem>
           )}
@@ -58,24 +69,15 @@ export function RedefinirSenhaForm({ usuarioId, usuarioNome }: { usuarioId: stri
           render={({ field }) => (
             <FormItem>
               <FormLabel>Confirme a nova senha</FormLabel>
-              <FormControl><Input type="password" {...field} /></FormControl>
+              <FormControl><Input type="password" autoComplete="new-password" {...field} /></FormControl>
               <FormMessage />
             </FormItem>
           )}
         />
         {erroGeral && <p className="text-sm text-red-600">{erroGeral}</p>}
-        <div className="flex gap-2">
-          <Button type="submit" disabled={form.formState.isSubmitting}>
-            {form.formState.isSubmitting ? "Salvando..." : "Redefinir senha"}
-          </Button>
-          <Button
-            type="button"
-            variant="secondary"
-            onClick={() => router.push(`/backoffice/usuarios/${usuarioId}`)}
-          >
-            Cancelar
-          </Button>
-        </div>
+        <Button type="submit" disabled={form.formState.isSubmitting}>
+          {form.formState.isSubmitting ? "Salvando..." : "Alterar senha"}
+        </Button>
       </form>
     </Form>
   );

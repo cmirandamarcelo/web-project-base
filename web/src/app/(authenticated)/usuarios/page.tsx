@@ -3,7 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 
 import { buttonVariants } from "@/components/ui/button";
-import { UsuariosTable } from "@/components/backoffice/usuarios/usuarios-table";
+import { UsuariosTable } from "@/components/usuarios/usuarios-table";
 import { listarUsuarios } from "@/lib/api/usuarios";
 import { auth } from "@/lib/auth";
 import { cn } from "@/lib/utils";
@@ -17,7 +17,7 @@ export default async function UsuariosPage({
 }) {
   const session = await auth();
   if (!session) redirect("/login");
-  if (session.user.role !== "admin") redirect("/backoffice");
+  if (session.user.role !== "admin") redirect("/");
 
   const params = await searchParams;
   const incluirInativos = params.inativos === "true";
@@ -40,15 +40,15 @@ export default async function UsuariosPage({
           <Link
             href={
               incluirInativos
-                ? "/backoffice/usuarios"
-                : "/backoffice/usuarios?inativos=true"
+                ? "/usuarios"
+                : "/usuarios?inativos=true"
             }
             className={cn(buttonVariants({ variant: "secondary" }))}
           >
             {incluirInativos ? "Ocultar inativos" : "Mostrar inativos"}
           </Link>
           <Link
-            href={"/backoffice/usuarios/novo" as Route}
+            href={"/usuarios/novo" as Route}
             className={cn(buttonVariants({}))}
           >
             Novo usuário

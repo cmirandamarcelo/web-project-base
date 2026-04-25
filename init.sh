@@ -49,8 +49,8 @@ FILES=(
   "api/scripts/seed.py"
   "web/package.json"
   "web/src/app/layout.tsx"
-  "web/src/app/(backoffice)/layout.tsx"
-  "web/src/app/(backoffice)/backoffice/page.tsx"
+  "web/src/app/(authenticated)/layout.tsx"
+  "web/src/app/(authenticated)/page.tsx"
 )
 
 # macOS / Linux sed compatibility

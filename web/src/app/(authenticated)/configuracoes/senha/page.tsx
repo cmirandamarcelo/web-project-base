@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 
-import { MudarSenhaForm } from "@/components/backoffice/usuarios/mudar-senha-form";
+import { MudarSenhaForm } from "@/components/usuarios/mudar-senha-form";
 import { auth } from "@/lib/auth";
 
 export default async function MudarSenhaPage() {

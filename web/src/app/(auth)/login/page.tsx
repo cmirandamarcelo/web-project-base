@@ -29,7 +29,7 @@ function LoginForm() {
     }
     // Use window.location.assign so typed-routes doesn't constrain the runtime path.
     // callbackUrl from NextAuth is always an internal path.
-    const callback = params.get("callbackUrl") ?? "/backoffice";
+    const callback = params.get("callbackUrl") ?? "/";
     window.location.assign(callback);
   }
 

@@ -1,5 +1,5 @@
 export { auth as middleware } from "@/lib/auth";
 
 export const config = {
-  matcher: ["/backoffice/:path*"],
+  matcher: ["/usuarios/:path*", "/configuracoes/:path*"],
 };

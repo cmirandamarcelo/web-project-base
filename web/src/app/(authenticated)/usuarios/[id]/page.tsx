@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 
 import { buttonVariants } from "@/components/ui/button";
-import { EditarUsuarioClient } from "@/components/backoffice/usuarios/editar-usuario-client";
+import { EditarUsuarioClient } from "@/components/usuarios/editar-usuario-client";
 import { ApiError } from "@/lib/api-client";
 import { buscarUsuario } from "@/lib/api/usuarios";
 import { auth } from "@/lib/auth";
@@ -16,7 +16,7 @@ export default async function DetalheUsuarioPage({
 }) {
   const session = await auth();
   if (!session) redirect("/login");
-  if (session.user.role !== "admin") redirect("/backoffice");
+  if (session.user.role !== "admin") redirect("/");
 
   const { id } = await params;
   let usuario;
@@ -36,7 +36,7 @@ export default async function DetalheUsuarioPage({
       <EditarUsuarioClient usuario={usuario} ehProprio={usuario.id === session.user.id} />
       <div className="border-t pt-4">
         <Link
-          href={`/backoffice/usuarios/${usuario.id}/redefinir-senha` as Route}
+          href={`/usuarios/${usuario.id}/redefinir-senha` as Route}
           className={cn(buttonVariants({ variant: "secondary" }))}
         >
           Redefinir senha

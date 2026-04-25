@@ -1,7 +1,7 @@
 import type { Route } from "next";
 import { notFound, redirect } from "next/navigation";
 
-import { RedefinirSenhaForm } from "@/components/backoffice/usuarios/redefinir-senha-form";
+import { RedefinirSenhaForm } from "@/components/usuarios/redefinir-senha-form";
 import { ApiError } from "@/lib/api-client";
 import { buscarUsuario } from "@/lib/api/usuarios";
 import { auth } from "@/lib/auth";
@@ -13,10 +13,10 @@ export default async function RedefinirSenhaPage({
 }) {
   const session = await auth();
   if (!session) redirect("/login");
-  if (session.user.role !== "admin") redirect("/backoffice");
+  if (session.user.role !== "admin") redirect("/");
 
   const { id } = await params;
-  if (id === session.user.id) redirect(`/backoffice/configuracoes/senha` as Route);
+  if (id === session.user.id) redirect(`/configuracoes/senha` as Route);
 
   let usuario;
   try {

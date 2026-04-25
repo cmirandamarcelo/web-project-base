@@ -1,4 +1,4 @@
-export default function BackofficeHome() {
+export default function DashboardHome() {
   return (
     <section>
       <h1 className="text-2xl font-semibold">Dashboard</h1>
